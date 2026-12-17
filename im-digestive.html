@@ -310,6 +310,37 @@ body:not(.lang-ko).lang-en .tel,body.lang-ja .tel,body.lang-zh .tel{display:none
 body.lang-en .logo small{display:none}
 body.lang-en .gnb{gap:24px;font-size:14.5px}
 @media (max-width:1280px){body.lang-en .hd-cta .btn.line,body.lang-ja .hd-cta .btn.line{display:none}body.lang-en .gnb{gap:16px;font-size:14px}}
+
+/* image-rich detail (v2) */
+.whow{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;margin-top:40px;align-items:stretch}
+.whow .who{grid-template-columns:1fr 1fr;margin-top:0;align-content:center}
+.whoph{border-radius:18px;overflow:hidden;min-height:340px;position:relative;background:var(--sand)}
+.whoph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.items.n3{grid-template-columns:repeat(3,1fr)}
+.items.n4{grid-template-columns:repeat(4,1fr)}
+.items.n5{grid-template-columns:repeat(6,1fr)}
+.items.n5 .item{grid-column:span 2}.items.n5 .item:nth-child(4),.items.n5 .item:nth-child(5){grid-column:span 3}
+.item.pic{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .4s,transform .4s}
+.item.pic:hover{box-shadow:0 18px 40px rgba(42,36,33,.10);transform:translateY(-3px)}
+.item.pic .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.items.n5 .item:nth-child(4) .im,.items.n5 .item:nth-child(5) .im{aspect-ratio:16/9}
+.item.pic .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.item.pic:hover .im img{transform:scale(1.05)}
+.item.pic .im .n{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:3px 12px;font-size:15px}
+.item.pic .bd{padding:24px 26px 28px}
+.item.pic h4{margin-top:0}
+.item.pic p{font-size:15px;line-height:1.7}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;counter-reset:pc}
+.proc figure{margin:0}
+.proc .pim{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--sand)}
+.proc .pim img{width:100%;height:100%;object-fit:cover}
+.proc .pim:after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(30,24,20,.45))}
+.proc .pim b{position:absolute;left:18px;bottom:14px;z-index:2;color:#fff;font-family:var(--en);font-size:30px;font-weight:400}
+.proc figcaption{padding:16px 4px 0}
+.proc figcaption strong{display:block;font-size:17px;letter-spacing:-.02em}
+.proc figcaption span{display:block;color:var(--ink2);font-size:14.5px;margin-top:6px;line-height:1.6}
+@media (max-width:1100px){.items.n4{grid-template-columns:repeat(2,1fr)}.items.n5{grid-template-columns:repeat(2,1fr)}.items.n5 .item,.items.n5 .item:nth-child(4),.items.n5 .item:nth-child(5){grid-column:auto}.items.n5 .item:nth-child(4) .im,.items.n5 .item:nth-child(5) .im{aspect-ratio:4/3}}
+@media (max-width:900px){.whow{grid-template-columns:1fr;gap:24px}.whoph{min-height:240px}.whow .who{grid-template-columns:1fr}.items.n3,.items.n4,.items.n5{grid-template-columns:1fr}.proc{grid-template-columns:repeat(2,1fr);gap:14px}.proc figcaption span{font-size:13.5px}}
 </style>
 <script src="i18n.js"></script>
 </head>
@@ -331,11 +362,12 @@ body.lang-en .gnb{gap:24px;font-size:14.5px}
 <div style="display:flex;gap:10px;margin-top:30px;flex-wrap:wrap"><a class="btn fill" href="https://booking.naver.com/booking/13/bizes/942565" target="_blank">네이버 예약</a><a class="btn line" href="tel:0312722115">전화 상담 031-272-2115</a></div></div>
 <div class="ph"><img src="assets/dept_im.jpg" alt=""></div></div></section>
 <nav class="ctabs"><div class="wrap"><a href="im-chronic.html">만성질환</a><a href="im-digestive.html" class="on">소화기질환</a><a href="im-respiratory.html">호흡기질환</a><a href="im-osteoporosis.html">골다공증</a><a href="im-shingles.html">대상포진</a></div></nav>
-<section class="csec"><div class="wrap"><div class="kicker">Check</div><h2 class="h2">이런 분께 권합니다</h2><ul class="who"><li class="rv">속이 쓰리고 신물이 올라온다</li><li class="rv">명치가 더부룩하고 소화가 안 된다</li><li class="rv">설사와 변비가 번갈아 생긴다</li><li class="rv">변에 피나 점액이 섞여 나온다</li><li class="rv">변 굵기나 배변 습관이 달라졌다</li></ul></div></section>
-<section class="csec alt"><div class="wrap"><div class="kicker">Treatment</div><h2 class="h2">소화기질환 진료 안내</h2><div class="items"><div class="item rv"><div class="n">01</div><h4>장염 · 게실염</h4><p>혈액·대변 검사와 필요 시 초음파, 대장내시경으로 원인을 확인합니다.</p></div><div class="item rv"><div class="n">02</div><h4>역류성 식도염</h4><p>생활 습관 교정과 위산 억제 약물로 치료합니다.</p></div><div class="item rv"><div class="n">03</div><h4>위염 · 위궤양</h4><p>내시경으로 확인하고, 헬리코박터균이 있으면 제균 치료를 합니다.</p></div><div class="item rv"><div class="n">04</div><h4>과민성 대장증후군</h4><p>식이 조절과 증상에 맞는 약물로 관리합니다.</p></div><div class="item rv"><div class="n">05</div><h4>궤양성 대장염 · 대장암 검진</h4><p>혈변, 배변 변화가 있으면 대장내시경으로 확인합니다.</p></div></div>
+<section class="csec"><div class="wrap"><div class="kicker">Check</div><h2 class="h2">이런 분께 권합니다</h2><div class="whow"><div class="whoph rv"><img src="assets/sc_question.jpg" alt="" loading="lazy"></div><ul class="who"><li class="rv">속이 쓰리고 신물이 올라온다</li><li class="rv">명치가 더부룩하고 소화가 안 된다</li><li class="rv">설사와 변비가 번갈아 생긴다</li><li class="rv">변에 피나 점액이 섞여 나온다</li><li class="rv">변 굵기나 배변 습관이 달라졌다</li></ul></div></div></section>
+<section class="csec alt"><div class="wrap"><div class="kicker">Treatment</div><h2 class="h2">소화기질환 진료 안내</h2><div class="items n5"><div class="item pic rv"><div class="im"><img src="assets/d/h_belly.jpg" alt="장염 · 게실염" loading="lazy"><span class="n">01</span></div><div class="bd"><h4>장염 · 게실염</h4><p>혈액·대변 검사와 필요 시 초음파, 대장내시경으로 원인을 확인합니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/i_reflux.jpg" alt="역류성 식도염" loading="lazy"><span class="n">02</span></div><div class="bd"><h4>역류성 식도염</h4><p>생활 습관 교정과 위산 억제 약물로 치료합니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/i_stomach_model.jpg" alt="위염 · 위궤양" loading="lazy"><span class="n">03</span></div><div class="bd"><h4>위염 · 위궤양</h4><p>내시경으로 확인하고, 헬리코박터균이 있으면 제균 치료를 합니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/i_ibs.jpg" alt="과민성 대장증후군" loading="lazy"><span class="n">04</span></div><div class="bd"><h4>과민성 대장증후군</h4><p>식이 조절과 증상에 맞는 약물로 관리합니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/h_endo.jpg" alt="궤양성 대장염 · 대장암 검진" loading="lazy"><span class="n">05</span></div><div class="bd"><h4>궤양성 대장염 · 대장암 검진</h4><p>혈변, 배변 변화가 있으면 대장내시경으로 확인합니다.</p></div></div></div>
 
 </div></section>
-<section class="csec"><div class="wrap"><div class="kicker">Doctors</div><h2 class="h2">담당 의료진</h2><div class="cdocs"><div class="cdoc rv"><img src="assets/dr_jung.png" alt=""><div><span>소화기내과 전문의</span><b>정우진</b></div></div></div>
+<section class="csec"><div class="wrap"><div class="kicker">Process</div><h2 class="h2">진료는 이렇게 진행됩니다</h2><div class="proc"><figure class="rv"><div class="pim"><img src="assets/d/c_reception.jpg" alt="" loading="lazy"><b>01</b></div><figcaption><strong>접수 · 문진</strong><span>예약을 확인하고 간단한 문진표를 작성합니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/sc_consult.jpg" alt="" loading="lazy"><b>02</b></div><figcaption><strong>전문의 상담</strong><span>증상과 병력을 충분히 듣고 설명합니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/d/c_liverus.jpg" alt="" loading="lazy"><b>03</b></div><figcaption><strong>검사 · 치료</strong><span>꼭 필요한 검사만 안내하고 진행합니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/sc_result.jpg" alt="" loading="lazy"><b>04</b></div><figcaption><strong>결과 설명</strong><span>결과와 관리 방법을 전문의가 직접 설명합니다.</span></figcaption></figure></div></div></section>
+<section class="csec alt"><div class="wrap"><div class="kicker">Doctors</div><h2 class="h2">담당 의료진</h2><div class="cdocs"><div class="cdoc rv"><img src="assets/dr_jung.png" alt=""><div><span>소화기내과 전문의</span><b>정우진</b></div></div></div>
 <div class="kicker" style="margin-top:90px">FAQ</div><h2 class="h2">자주 묻는 질문</h2><div class="faq"><details open><summary>위내시경은 얼마나 자주 받아야 하나요?</summary><p>만 40세 이상은 국가검진으로 2년마다 받을 수 있고, 위염·궤양이 있으면 의료진이 간격을 안내해 드립니다.</p></details><details><summary>장염인데 수액을 맞아야 하나요?</summary><p>탈수 증상이 있거나 식사가 어려우면 수액 치료가 도움이 될 수 있습니다.</p></details></div>
 
 </div></section>

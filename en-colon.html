@@ -310,6 +310,37 @@ body:not(.lang-ko).lang-en .tel,body.lang-ja .tel,body.lang-zh .tel{display:none
 body.lang-en .logo small{display:none}
 body.lang-en .gnb{gap:24px;font-size:14.5px}
 @media (max-width:1280px){body.lang-en .hd-cta .btn.line,body.lang-ja .hd-cta .btn.line{display:none}body.lang-en .gnb{gap:16px;font-size:14px}}
+
+/* image-rich detail (v2) */
+.whow{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;margin-top:40px;align-items:stretch}
+.whow .who{grid-template-columns:1fr 1fr;margin-top:0;align-content:center}
+.whoph{border-radius:18px;overflow:hidden;min-height:340px;position:relative;background:var(--sand)}
+.whoph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.items.n3{grid-template-columns:repeat(3,1fr)}
+.items.n4{grid-template-columns:repeat(4,1fr)}
+.items.n5{grid-template-columns:repeat(6,1fr)}
+.items.n5 .item{grid-column:span 2}.items.n5 .item:nth-child(4),.items.n5 .item:nth-child(5){grid-column:span 3}
+.item.pic{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .4s,transform .4s}
+.item.pic:hover{box-shadow:0 18px 40px rgba(42,36,33,.10);transform:translateY(-3px)}
+.item.pic .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.items.n5 .item:nth-child(4) .im,.items.n5 .item:nth-child(5) .im{aspect-ratio:16/9}
+.item.pic .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.item.pic:hover .im img{transform:scale(1.05)}
+.item.pic .im .n{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:3px 12px;font-size:15px}
+.item.pic .bd{padding:24px 26px 28px}
+.item.pic h4{margin-top:0}
+.item.pic p{font-size:15px;line-height:1.7}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;counter-reset:pc}
+.proc figure{margin:0}
+.proc .pim{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--sand)}
+.proc .pim img{width:100%;height:100%;object-fit:cover}
+.proc .pim:after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(30,24,20,.45))}
+.proc .pim b{position:absolute;left:18px;bottom:14px;z-index:2;color:#fff;font-family:var(--en);font-size:30px;font-weight:400}
+.proc figcaption{padding:16px 4px 0}
+.proc figcaption strong{display:block;font-size:17px;letter-spacing:-.02em}
+.proc figcaption span{display:block;color:var(--ink2);font-size:14.5px;margin-top:6px;line-height:1.6}
+@media (max-width:1100px){.items.n4{grid-template-columns:repeat(2,1fr)}.items.n5{grid-template-columns:repeat(2,1fr)}.items.n5 .item,.items.n5 .item:nth-child(4),.items.n5 .item:nth-child(5){grid-column:auto}.items.n5 .item:nth-child(4) .im,.items.n5 .item:nth-child(5) .im{aspect-ratio:4/3}}
+@media (max-width:900px){.whow{grid-template-columns:1fr;gap:24px}.whoph{min-height:240px}.whow .who{grid-template-columns:1fr}.items.n3,.items.n4,.items.n5{grid-template-columns:1fr}.proc{grid-template-columns:repeat(2,1fr);gap:14px}.proc figcaption span{font-size:13.5px}}
 </style>
 <script src="i18n.js"></script>
 </head>
@@ -331,11 +362,12 @@ body.lang-en .gnb{gap:24px;font-size:14.5px}
 <div style="display:flex;gap:10px;margin-top:30px;flex-wrap:wrap"><a class="btn fill" href="https://booking.naver.com/booking/13/bizes/942565" target="_blank">네이버 예약</a><a class="btn line" href="tel:0312722115">전화 상담 031-272-2115</a></div></div>
 <div class="ph"><img src="assets/sc_endo.jpg" alt=""></div></div></section>
 <nav class="ctabs"><div class="wrap"><a href="en-gastro.html">위내시경</a><a href="en-colon.html" class="on">대장내시경</a></div></nav>
-<section class="csec"><div class="wrap"><div class="kicker">Check</div><h2 class="h2">이런 분께 권합니다</h2><ul class="who"><li class="rv">만 50세 이상이다</li><li class="rv">변에 피가 섞이거나 배변 습관이 바뀌었다</li><li class="rv">대변잠혈검사에서 양성이 나왔다</li><li class="rv">가족 중 대장암 환자가 있다</li></ul></div></section>
-<section class="csec alt"><div class="wrap"><div class="kicker">Treatment</div><h2 class="h2">대장내시경 진료 안내</h2><div class="items"><div class="item rv"><div class="n">01</div><h4>당일 용종 절제</h4><p>검사 중 발견된 용종은 바로 제거하고 필요 시 조직검사를 합니다.</p></div><div class="item rv"><div class="n">02</div><h4>이산화탄소 송기</h4><p>공기보다 빨리 흡수되는 이산화탄소를 사용해 검사 후 복부팽만을 줄입니다.</p></div><div class="item rv"><div class="n">03</div><h4>수면 내시경</h4><p>편안한 검사를 위해 수면 내시경을 선택할 수 있습니다.</p></div><div class="item rv"><div class="n">04</div><h4>장정결제 선택</h4><p>원프렙, 오라팡 등 복용 편의를 고려해 안내합니다.</p></div></div>
+<section class="csec"><div class="wrap"><div class="kicker">Check</div><h2 class="h2">이런 분께 권합니다</h2><div class="whow"><div class="whoph rv"><img src="assets/d/i_ibs.jpg" alt="" loading="lazy"></div><ul class="who"><li class="rv">만 50세 이상이다</li><li class="rv">변에 피가 섞이거나 배변 습관이 바뀌었다</li><li class="rv">대변잠혈검사에서 양성이 나왔다</li><li class="rv">가족 중 대장암 환자가 있다</li></ul></div></div></section>
+<section class="csec alt"><div class="wrap"><div class="kicker">Treatment</div><h2 class="h2">대장내시경 진료 안내</h2><div class="items n4"><div class="item pic rv"><div class="im"><img src="assets/d/h_endo.jpg" alt="당일 용종 절제" loading="lazy"><span class="n">01</span></div><div class="bd"><h4>당일 용종 절제</h4><p>검사 중 발견된 용종은 바로 제거하고 필요 시 조직검사를 합니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/e_monitor.jpg" alt="이산화탄소 송기" loading="lazy"><span class="n">02</span></div><div class="bd"><h4>이산화탄소 송기</h4><p>공기보다 빨리 흡수되는 이산화탄소를 사용해 검사 후 복부팽만을 줄입니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/e_recovery.jpg" alt="수면 내시경" loading="lazy"><span class="n">03</span></div><div class="bd"><h4>수면 내시경</h4><p>편안한 검사를 위해 수면 내시경을 선택할 수 있습니다.</p></div></div><div class="item pic rv"><div class="im"><img src="assets/d/e_prep.jpg" alt="장정결제 선택" loading="lazy"><span class="n">04</span></div><div class="bd"><h4>장정결제 선택</h4><p>원프렙, 오라팡 등 복용 편의를 고려해 안내합니다.</p></div></div></div>
 
 <div class="notes rv"><b>검사 전 꼭 확인해 주세요</b><ul><li>검사 2~3일 전부터 씨 있는 과일, 잡곡, 해조류를 피해 주세요.</li><li>장정결제는 안내받은 시간에 맞춰 복용해 주세요.</li><li>수면내시경 후 당일 운전은 할 수 없습니다.</li></ul></div></div></section>
-<section class="csec"><div class="wrap"><div class="kicker">Doctors</div><h2 class="h2">담당 의료진</h2><div class="cdocs"><div class="cdoc rv"><img src="assets/dr_jung.png" alt=""><div><span>소화기내과 전문의</span><b>정우진</b></div></div></div>
+<section class="csec"><div class="wrap"><div class="kicker">Process</div><h2 class="h2">진료는 이렇게 진행됩니다</h2><div class="proc"><figure class="rv"><div class="pim"><img src="assets/d/c_reception.jpg" alt="" loading="lazy"><b>01</b></div><figcaption><strong>접수 · 문진</strong><span>신분증을 확인하고 문진표를 작성합니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/d/c_fast.jpg" alt="" loading="lazy"><b>02</b></div><figcaption><strong>검사 준비</strong><span>금식과 복용 중인 약을 다시 확인합니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/sc_endo.jpg" alt="" loading="lazy"><b>03</b></div><figcaption><strong>검사 진행</strong><span>순서에 따라 편안하게 검사를 받습니다.</span></figcaption></figure><figure class="rv"><div class="pim"><img src="assets/sc_result.jpg" alt="" loading="lazy"><b>04</b></div><figcaption><strong>결과 상담</strong><span>결과를 전문의가 직접 설명합니다.</span></figcaption></figure></div></div></section>
+<section class="csec alt"><div class="wrap"><div class="kicker">Doctors</div><h2 class="h2">담당 의료진</h2><div class="cdocs"><div class="cdoc rv"><img src="assets/dr_jung.png" alt=""><div><span>소화기내과 전문의</span><b>정우진</b></div></div></div>
 <div class="kicker" style="margin-top:90px">FAQ</div><h2 class="h2">자주 묻는 질문</h2><div class="faq"><details open><summary>장 정결제가 힘들어요.</summary><p>알약형 등 복용이 편한 제품을 상담해 드립니다.</p></details></div>
 <div class="kicker" style="margin-top:90px">Video</div><h2 class="h2">영상으로 보기</h2><div class="cols" style="margin-top:30px"><a class="col rv" href="https://www.youtube.com/watch?v=L_K7D2LVncs" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/L_K7D2LVncs/hqdefault.jpg" alt=""><span class="play"></span></div><span class="cat">유튜브</span><h4>대장내시경 Q&amp;A 영상 보기</h4></a></div>
 </div></section>
