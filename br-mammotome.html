@@ -305,6 +305,11 @@ body.lang-ja{--serif:'Noto Serif JP',serif;--sans:'Noto Sans JP',system-ui,sans-
 body.lang-zh{--serif:'Noto Serif SC',serif;--sans:'Noto Sans SC',system-ui,sans-serif}
 body.lang-en .cap,body.lang-en .h2{letter-spacing:-.01em}
 @media (max-width:900px){.lang-btn{height:36px;padding:0 10px}.lang-btn span{display:none}}
+
+body:not(.lang-ko).lang-en .tel,body.lang-ja .tel,body.lang-zh .tel{display:none}
+body.lang-en .logo small{display:none}
+body.lang-en .gnb{gap:24px;font-size:14.5px}
+@media (max-width:1280px){body.lang-en .hd-cta .btn.line,body.lang-ja .hd-cta .btn.line{display:none}body.lang-en .gnb{gap:16px;font-size:14px}}
 </style>
 <script src="i18n.js"></script>
 </head>
